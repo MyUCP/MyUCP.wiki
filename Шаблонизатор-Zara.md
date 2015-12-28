@@ -6,7 +6,7 @@ Zara был написан по принципу работы шаблониза
 
 ## Создание шаблона Zara 
 
-Расположен в theme/test.zara.php
+Расположен в `theme/test.zara.php`
 ```html
 <html>
   <head>
