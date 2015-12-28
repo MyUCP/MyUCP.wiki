@@ -13,7 +13,10 @@
 Для работы с базой данных используется объект базы данных `db`. Обращение к базе данных может происходить в любом файле. Для отправки запросов нам необходима одна функция `query()`.
 
 ### Пример отправки запроса:
-> `$result = $this->db->query("SELECT * FROM `table`")`
+ 
+```php 
+$result = $this->db->query("SELECT * FROM `table`")
+```
 
 В переменную `$result` будет возвращен массив со списком записей из таблицы `table`
 
@@ -50,41 +53,49 @@
 ### `getOne( )`
 
 > Воспомагательная функция пользовает получить значение одного поля с аргументами
+
 Примеры:
 
-	 $name = $this->db->getOne("SELECT name FROM table WHERE id=1");
-	 $name = $this->db->getOne("SELECT name FROM table WHERE id=?i", $id);
-
+```php
+$name = $this->db->getOne("SELECT name FROM table WHERE id=1");
+$name = $this->db->getOne("SELECT name FROM table WHERE id=?i", $id);
+```
 ***
 
 ### `getRow( )`
 
 > Воспомагательная функция что бы получить одну строку с параметрами
+
 Примеры:
 
-	 $data = $this->db->getRow("SELECT * FROM table WHERE id=1");
-	 $data = $this->db->getOne("SELECT * FROM table WHERE id=?i", $id);
-
+```php
+$data = $this->db->getRow("SELECT * FROM table WHERE id=1");
+$data = $this->db->getOne("SELECT * FROM table WHERE id=?i", $id);
+```
 ***
 
 ### `getCol( )`
 
 > Воспомагательная функция для получения одного столбца с параметрами
+
 Примеры:
 
-	 $ids = $this->db->getCol("SELECT id FROM table WHERE cat=1");
-	 $ids = $this->db->getCol("SELECT id FROM tags WHERE tagname = ?s", $tag);
-
+```php
+$ids = $this->db->getCol("SELECT id FROM table WHERE cat=1");
+$ids = $this->db->getCol("SELECT id FROM tags WHERE tagname = ?s", $tag);
+```
 ***
 
 ### `getAll( )`
 
 > Воспомагательная функция для получения всех строк которые выдаст запрос
+
 Примеры:
 
-	 $data = $this->db->getAll("SELECT * FROM table");
-	 $data = $this->db->getAll("SELECT * FROM table LIMIT ?i,?i", $start, $rows);
-
+```php
+$data = $this->db->getAll("SELECT * FROM table");
+$data = $this->db->getAll("SELECT * FROM table LIMIT ?i,?i", $start, $rows);
+```
 ***
 
 ### `parse( )`
@@ -93,14 +104,13 @@
 Примеры:
 
 
-`$query = $this->db->parse("SELECT * FROM table WHERE foo=?s AND bar=?s", $foo, $bar);`
+```php
+$query = $this->db->parse("SELECT * FROM table WHERE foo=?s AND bar=?s", $foo, $bar);`
+echo $query;
 
-`echo $query;`
-
-`$qpart = $this->db->parse(" AND foo=?s", $foo);`
-
-`$data = $this->db->getAll("SELECT * FROM table WHERE bar=?s ?p", $bar, $qpart);``
-
+$qpart = $this->db->parse(" AND foo=?s", $foo);`
+$data = $this->db->getAll("SELECT * FROM table WHERE bar=?s ?p", $bar, $qpart);``
+```
 ***
 
 ### `getStats( )`
